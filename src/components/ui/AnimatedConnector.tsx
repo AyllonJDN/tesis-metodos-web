@@ -27,7 +27,7 @@ function Segment({ vertical, delay, size }: { vertical: boolean; delay: number; 
       {!reduce && (
         <motion.span
           aria-hidden="true"
-          className="absolute size-1.5 rounded-full bg-cream shadow-[0_0_10px_2px_rgba(244,115,88,0.7)]"
+          className="absolute size-1.5 rounded-full bg-cream shadow-[0_0_10px_2px_rgba(56,200,255,0.7)]"
           style={vertical ? { left: -2.5 } : { top: -2.5 }}
           initial={{ opacity: 0 }}
           animate={vertical ? { top: ['0%', '100%'], opacity: [0, 1, 0] } : { left: ['0%', '100%'], opacity: [0, 1, 0] }}

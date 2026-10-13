@@ -1,6 +1,9 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { CircleHelp } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
+import usilPhoto from '../../assets/usil-ventures.webp'
+import upPhoto from '../../assets/emprende-up.webp'
+import utecPhoto from '../../assets/utec-ventures.webp'
 import { incubators, population } from '../../data/research'
 import { cn, ease, seeded } from '../../lib/utils'
 import { AnimatedConnector } from '../ui/AnimatedConnector'
@@ -9,6 +12,12 @@ import { Section } from '../ui/Section'
 import { SectionHeader } from '../ui/SectionHeader'
 
 const DOTS = 30
+
+const PHOTOS: Record<string, { src: string; alt: string; pos: string }> = {
+  'USIL Ventures': { src: usilPhoto, alt: 'Visita a USIL Ventures', pos: 'object-[50%_20%]' },
+  'Emprende UP': { src: upPhoto, alt: 'Encuentro con el equipo de Emprende UP', pos: 'object-[50%_50%]' },
+  'UTEC Ventures': { src: utecPhoto, alt: 'Visita a UTEC Ventures', pos: 'object-[50%_60%]' },
+}
 
 /** Nube decorativa de estudiantes con una selección aleatoria sutil. */
 function Cluster({ name, seed }: { name: string; seed: number }) {
@@ -33,7 +42,7 @@ function Cluster({ name, seed }: { name: string; seed: number }) {
   return (
     <figure>
       <svg viewBox="0 0 100 100" className="aspect-square w-full" role="img" aria-label={`Estudiantes de ${name}`}>
-        <circle cx="50" cy="50" r="49" fill="none" stroke="#C4D3F7" strokeOpacity="0.2" strokeDasharray="1 3" />
+        <circle cx="50" cy="50" r="49" fill="none" stroke="#B9E3FF" strokeOpacity="0.2" strokeDasharray="1 3" />
         {dots.map((d, i) => {
           const on = picked.includes(i)
           return (
@@ -42,7 +51,7 @@ function Cluster({ name, seed }: { name: string; seed: number }) {
               cx={d.x}
               cy={d.y}
               r={on ? 3.4 : 1.9}
-              fill={on ? '#F47358' : '#C4D3F7'}
+              fill={on ? '#38C8FF' : '#B9E3FF'}
               fillOpacity={on ? 1 : 0.5}
               style={{ transition: 'all 0.9s cubic-bezier(0.22,1,0.36,1)' }}
             />
@@ -75,10 +84,18 @@ export function Population() {
               whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               viewport={{ once: true, margin: '0px 0px -10% 0px' }}
               transition={{ duration: 0.9, delay: i * 0.12, ease }}
-              className="group flex items-center gap-4 rounded-full border border-line bg-card px-6 py-5 transition-colors duration-500 hover:border-hot/70 md:flex-col md:gap-3 md:rounded-[2rem] md:py-8"
+              className="group flex flex-col overflow-hidden rounded-[2rem] border border-line bg-card transition-colors duration-500 hover:border-hot/70"
             >
-              <span className="size-3 rounded-full bg-hot shadow-[0_0_14px_3px_rgba(244,115,88,0.55)]" aria-hidden="true" />
-              <span className="font-display text-[1.9rem] leading-none font-medium">{name}</span>
+              <img
+                src={PHOTOS[name].src}
+                alt={PHOTOS[name].alt}
+                loading="lazy"
+                className={cn('aspect-[4/3] w-full object-cover md:aspect-[4/5]', PHOTOS[name].pos)}
+              />
+              <div className="flex items-center gap-3 px-6 py-5">
+                <span className="size-3 flex-none rounded-full bg-hot shadow-[0_0_14px_3px_rgba(56,200,255,0.55)]" aria-hidden="true" />
+                <span className="font-display text-[1.7rem] leading-none font-medium">{name}</span>
+              </div>
             </motion.li>
           ))}
         </ul>
@@ -90,7 +107,7 @@ export function Population() {
                 key={d}
                 d={d}
                 fill="none"
-                stroke="#F47358"
+                stroke="#38C8FF"
                 strokeWidth="1.2"
                 vectorEffect="non-scaling-stroke"
                 initial={reduce ? false : { pathLength: 0 }}

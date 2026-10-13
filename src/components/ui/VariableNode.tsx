@@ -20,7 +20,7 @@ export function VariableNode({ variable, tint, delay = 0 }: Props) {
       viewport={{ once: true, margin: '0px 0px -8% 0px' }}
       transition={{ duration: 1, delay, ease }}
       className={cn(
-        'vars-dark relative flex flex-col overflow-hidden rounded-[2rem] p-7 shadow-[0_30px_80px_-40px_rgba(42,6,21,0.7)] sm:p-9',
+        'vars-dark relative flex flex-col overflow-hidden rounded-[2rem] p-7 shadow-[0_30px_80px_-40px_rgba(3,20,51,0.7)] sm:p-9',
         coral ? 'bg-grape' : 'bg-wine',
       )}
     >

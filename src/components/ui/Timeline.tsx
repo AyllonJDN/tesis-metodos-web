@@ -28,8 +28,8 @@ export function Timeline({ steps }: { steps: Step[] }) {
             <motion.span
               aria-hidden="true"
               className="absolute top-3 left-6 z-10 size-4 -translate-x-1/2 rounded-full border-2 border-hot bg-cream md:left-1/2"
-              initial={reduce ? false : { scale: 0.5, backgroundColor: '#FFFAF5' }}
-              whileInView={{ scale: 1, backgroundColor: '#F47358' }}
+              initial={reduce ? false : { scale: 0.5, backgroundColor: '#F2F9FF' }}
+              whileInView={{ scale: 1, backgroundColor: '#38C8FF' }}
               viewport={{ once: true, margin: '0px 0px -35% 0px' }}
               transition={{ duration: 0.7, ease }}
             />
@@ -39,7 +39,7 @@ export function Timeline({ steps }: { steps: Step[] }) {
               viewport={{ once: true, margin: '0px 0px -20% 0px' }}
               transition={{ duration: 0.9, ease }}
               className={cn(
-                'rounded-[1.5rem] border border-line bg-card p-6 transition-shadow duration-500 hover:shadow-[0_24px_60px_-30px_rgba(71,11,36,0.45)] sm:p-8',
+                'rounded-[1.5rem] border border-line bg-card p-6 transition-shadow duration-500 hover:shadow-[0_24px_60px_-30px_rgba(10,36,99,0.45)] sm:p-8',
                 right ? 'md:col-start-2' : 'md:col-start-1',
               )}
             >

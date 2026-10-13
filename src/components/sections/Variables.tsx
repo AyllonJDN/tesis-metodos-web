@@ -22,7 +22,7 @@ function Student() {
   const reduce = useReducedMotion()
   return (
     <motion.div
-      className="relative flex size-28 flex-none items-center justify-center rounded-full bg-grape-deep text-cream shadow-[0_20px_50px_-15px_rgba(71,11,36,0.6)]"
+      className="relative flex size-28 flex-none items-center justify-center rounded-full bg-grape-deep text-cream shadow-[0_20px_50px_-15px_rgba(10,36,99,0.6)]"
       initial={reduce ? false : { scale: 0.6, opacity: 0 }}
       whileInView={{ scale: 1, opacity: 1 }}
       viewport={{ once: true, margin: '0px 0px -15% 0px' }}

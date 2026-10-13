@@ -20,13 +20,13 @@ export function ResearchType() {
           viewBox="0 0 400 400"
           className="spin-slow pointer-events-none absolute -top-24 -right-24 w-[26rem] opacity-60"
         >
-          <g fill="none" stroke="#C4D3F7" strokeOpacity="0.28">
+          <g fill="none" stroke="#B9E3FF" strokeOpacity="0.28">
             <circle cx="200" cy="200" r="190" strokeDasharray="2 8" />
             <circle cx="200" cy="200" r="130" />
             <circle cx="200" cy="200" r="70" strokeDasharray="2 8" />
           </g>
-          <circle cx="390" cy="200" r="5" fill="#F47358" />
-          <circle cx="200" cy="70" r="4" fill="#C4D3F7" />
+          <circle cx="390" cy="200" r="5" fill="#38C8FF" />
+          <circle cx="200" cy="70" r="4" fill="#B9E3FF" />
         </svg>
         <WordReveal
           as="p"

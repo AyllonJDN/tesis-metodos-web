@@ -1,5 +1,6 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
+import usilLogo from '../../assets/usil-logo.png'
 import { meta } from '../../data/research'
 import { ease } from '../../lib/utils'
 import { Eyebrow } from '../ui/SectionHeader'
@@ -24,7 +25,7 @@ function Constellation() {
             <motion.path
               d={d}
               fill="none"
-              stroke="#C4D3F7"
+              stroke="#B9E3FF"
               strokeOpacity="0.55"
               strokeWidth="1.2"
               strokeDasharray="2 6"
@@ -33,7 +34,7 @@ function Constellation() {
               transition={{ duration: 1.8, delay: 1.2 + i * 0.7, ease }}
             />
             {!reduce && (
-              <circle r="3.5" fill="#F47358">
+              <circle r="3.5" fill="#38C8FF">
                 <animateMotion dur="4.5s" begin={`${3 + i * 1.2}s`} repeatCount="indefinite" path={d} />
               </circle>
             )}
@@ -41,11 +42,11 @@ function Constellation() {
         ))}
         {NODES.map((n, i) => (
           <g key={n.label} transform={`translate(${(n.x / 100) * 640} ${(n.y / 100) * 300})`}>
-            {!reduce && <circle r="9" fill="none" stroke="#F47358" strokeWidth="1" className="halo" style={{ animationDelay: `${i * 0.9}s` }} />}
+            {!reduce && <circle r="9" fill="none" stroke="#38C8FF" strokeWidth="1" className="halo" style={{ animationDelay: `${i * 0.9}s` }} />}
             <motion.circle
               r="9"
-              fill={i === 1 ? '#F47358' : '#2A0615'}
-              stroke={i === 1 ? '#F47358' : '#C4D3F7'}
+              fill={i === 1 ? '#38C8FF' : '#031433'}
+              stroke={i === 1 ? '#38C8FF' : '#B9E3FF'}
               strokeWidth="1.5"
               initial={reduce ? false : { scale: 0 }}
               animate={{ scale: 1 }}
@@ -80,20 +81,20 @@ export function Hero() {
 
   return (
     <div ref={ref}>
-      <Section id="hero" tone="hero" z={10} stacked={false} className="flex min-h-[100svh] flex-col justify-between gap-12 pt-32 pb-10 md:py-0 md:pt-40 md:pb-12">
+      <Section id="hero" tone="hero" z={10} stacked={false} className="flex min-h-[100svh] flex-col justify-between gap-12 pt-32 pb-24 md:py-0 md:pt-40 md:pb-32">
         <motion.div
           aria-hidden="true"
           style={reduce ? undefined : { y: yBack }}
           className="pointer-events-none absolute inset-0 -z-0"
         >
           <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" className="size-full">
-            <g fill="none" stroke="#C4D3F7" strokeOpacity="0.14">
+            <g fill="none" stroke="#B9E3FF" strokeOpacity="0.14">
               <circle cx="1180" cy="260" r="260" />
               <circle cx="1180" cy="260" r="380" strokeDasharray="3 9" />
               <circle cx="1180" cy="260" r="520" />
               <circle cx="120" cy="820" r="180" strokeDasharray="3 9" />
             </g>
-            <g fill="#C4D3F7" fillOpacity="0.5">
+            <g fill="#B9E3FF" fillOpacity="0.5">
               <circle cx="1180" cy="0" r="4" />
               <circle cx="920" cy="260" r="3" />
               <circle cx="1440" cy="260" r="3" />
@@ -106,7 +107,8 @@ export function Hero() {
         </motion.div>
 
         <motion.div style={reduce ? undefined : { y: yFront }} className="relative">
-          <Reveal>
+          <Reveal className="flex items-center gap-5">
+            <img src={usilLogo} alt="Universidad San Ignacio de Loyola (USIL)" width={148} height={148} className="size-14 rounded-xl shadow-[0_10px_30px_-10px_rgba(56,200,255,0.55)] sm:size-16" />
             <Eyebrow>{meta.eyebrow}</Eyebrow>
           </Reveal>
           <WordReveal

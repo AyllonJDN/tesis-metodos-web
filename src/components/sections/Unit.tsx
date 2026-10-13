@@ -28,14 +28,14 @@ function StudentFigure() {
       transition={{ duration: 1.2, ease }}
     >
       <svg viewBox="0 0 240 240" className="size-full" role="img" aria-label="Silueta abstracta del estudiante">
-        <circle cx="120" cy="120" r="116" fill="none" stroke="#C4D3F7" strokeOpacity="0.25" />
+        <circle cx="120" cy="120" r="116" fill="none" stroke="#B9E3FF" strokeOpacity="0.25" />
         <g className="spin-slow" style={{ transformOrigin: '120px 120px' }}>
-          <circle cx="120" cy="120" r="98" fill="none" stroke="#F47358" strokeOpacity="0.7" strokeDasharray="2 9" />
-          <circle cx="218" cy="120" r="4.5" fill="#F47358" />
+          <circle cx="120" cy="120" r="98" fill="none" stroke="#38C8FF" strokeOpacity="0.7" strokeDasharray="2 9" />
+          <circle cx="218" cy="120" r="4.5" fill="#38C8FF" />
         </g>
-        <circle cx="120" cy="120" r="78" fill="#2A0615" stroke="#C4D3F7" strokeOpacity="0.4" />
-        <circle cx="120" cy="96" r="22" fill="#C4D3F7" />
-        <path d="M72 170 C 76 138, 100 128, 120 128 C 140 128, 164 138, 168 170 C 150 186, 90 186, 72 170 Z" fill="#C4D3F7" fillOpacity="0.9" />
+        <circle cx="120" cy="120" r="78" fill="#031433" stroke="#B9E3FF" strokeOpacity="0.4" />
+        <circle cx="120" cy="96" r="22" fill="#B9E3FF" />
+        <path d="M72 170 C 76 138, 100 128, 120 128 C 140 128, 164 138, 168 170 C 150 186, 90 186, 72 170 Z" fill="#B9E3FF" fillOpacity="0.9" />
       </svg>
     </motion.div>
   )
