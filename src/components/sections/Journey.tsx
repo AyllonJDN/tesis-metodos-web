@@ -1,57 +1,93 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { journey } from '../../data/research'
-import { cn, ease } from '../../lib/utils'
+import { ease } from '../../lib/utils'
+import { Reveal } from '../ui/Reveal'
 import { Section } from '../ui/Section'
 import { SectionHeader } from '../ui/SectionHeader'
 
-export function Journey() {
+const W = 1000
+const H = 560
+
+const nodes = journey.map((j, i) => {
+  const a = (-90 + (360 / journey.length) * i + 360 / journey.length / 2) * (Math.PI / 180)
+  return { ...j, x: W / 2 + Math.cos(a) * 380, y: H / 2 + Math.sin(a) * 215 }
+})
+
+function MindMap() {
   const reduce = useReducedMotion()
   return (
-    <Section id="recorrido" tone="light" z={20}>
-      <SectionHeader eyebrow="Recorrido" title="Cómo se *construye* el estudio" />
-
-      <ol className="relative mt-16 grid list-none gap-3 md:mt-24 md:grid-cols-7 md:gap-4">
-        <span aria-hidden="true" className="absolute top-5 bottom-5 left-[1.4rem] w-px bg-line md:hidden" />
-        <motion.span
-          aria-hidden="true"
-          className="absolute top-5 bottom-5 left-[1.4rem] w-px origin-top bg-hot md:hidden"
-          initial={reduce ? false : { scaleY: 0 }}
-          whileInView={{ scaleY: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.8, ease }}
-        />
-        <span aria-hidden="true" className="absolute top-[3.25rem] right-[7%] left-[7%] hidden h-px bg-line md:block" />
-        <motion.span
-          aria-hidden="true"
-          className="absolute top-[3.25rem] right-[7%] left-[7%] hidden h-px origin-left bg-hot md:block"
-          initial={reduce ? false : { scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 2, ease }}
-        />
-        {journey.map((j, i) => (
-          <motion.li
-            key={j.target}
-            initial={reduce ? false : { opacity: 0, y: 24, filter: 'blur(6px)' }}
-            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-            transition={{ duration: 0.8, delay: 0.1 * i, ease }}
-            className={cn(i % 2 === 1 && 'md:mt-16')}
-          >
-            <a
-              href={`#${j.target}`}
-              className="group relative flex items-center gap-5 py-2 md:flex-col md:items-start md:gap-4 md:py-0"
-            >
-              <span className="relative z-10 flex size-11 flex-none items-center justify-center rounded-full border border-line bg-cream font-display text-lg text-fg transition-all duration-500 group-hover:scale-110 group-hover:border-hot group-hover:bg-hot group-hover:text-grape-deep md:size-[3.25rem]">
-                {j.num}
-              </span>
-              <span className="font-display text-[1.7rem] leading-none font-medium transition-colors duration-300 group-hover:text-accent">
-                {j.label}
-              </span>
-            </a>
-          </motion.li>
+    <div className="relative mx-auto hidden aspect-[1000/560] w-full max-w-[1000px] md:block">
+      <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
+        <ellipse cx={W / 2} cy={H / 2} rx="380" ry="215" fill="none" stroke="#B9E3FF" strokeOpacity="0.12" strokeDasharray="2 8" />
+        {nodes.map((n, i) => (
+          <motion.path
+            key={n.target}
+            d={`M ${W / 2} ${H / 2} Q ${(W / 2 + n.x) / 2 + (n.y - H / 2) * 0.12} ${(H / 2 + n.y) / 2 - (n.x - W / 2) * 0.12} ${n.x} ${n.y}`}
+            fill="none"
+            stroke="#38C8FF"
+            strokeOpacity="0.55"
+            strokeWidth="1.2"
+            initial={reduce ? false : { pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true, margin: '0px 0px -15% 0px' }}
+            transition={{ duration: 1.3, delay: 0.3 + i * 0.12, ease }}
+          />
         ))}
-      </ol>
+      </svg>
+      <motion.div
+        className="absolute top-1/2 left-1/2 flex size-36 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(56,200,255,0.35),rgba(10,36,99,0.4)_65%,transparent_72%)] text-center"
+        initial={reduce ? false : { opacity: 0, scale: 0.8 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1, ease }}
+      >
+        <span className="text-[10px] tracking-[0.24em] text-eyebrow uppercase">Capítulo II</span>
+        <span className="mt-1 font-display text-3xl leading-none font-medium italic">Método</span>
+      </motion.div>
+      {nodes.map((n, i) => (
+        <motion.a
+          key={n.target}
+          href={`#${n.target}`}
+          className="group absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-3 whitespace-nowrap"
+          style={{ left: `${(n.x / W) * 100}%`, top: `${(n.y / H) * 100}%` }}
+          initial={reduce ? false : { opacity: 0, filter: 'blur(8px)' }}
+          whileInView={{ opacity: 1, filter: 'blur(0px)' }}
+          viewport={{ once: true, margin: '0px 0px -15% 0px' }}
+          transition={{ duration: 0.9, delay: 0.7 + i * 0.12, ease }}
+        >
+          <span className="flex size-10 items-center justify-center rounded-full border border-line bg-grape-deep/70 text-sm text-peri transition-all duration-500 group-hover:scale-110 group-hover:border-hot group-hover:bg-hot group-hover:text-grape-deep">
+            {n.num}
+          </span>
+          <span className="font-display text-2xl font-medium transition-colors group-hover:text-accent">{n.label}</span>
+        </motion.a>
+      ))}
+    </div>
+  )
+}
+
+export function Journey() {
+  return (
+    <Section id="recorrido">
+      <SectionHeader
+        eyebrow="Recorrido"
+        title="Cómo se *construye* el estudio"
+        lead="Ocho decisiones metodológicas, cada una respaldada por libros de metodología y por los antecedentes del capítulo anterior."
+      />
+      <div className="mt-16 md:mt-20">
+        <MindMap />
+        <ol className="list-none space-y-1 md:hidden">
+          {journey.map((j, i) => (
+            <Reveal key={j.target} delay={i * 0.04}>
+              <li>
+                <a href={`#${j.target}`} className="flex items-baseline gap-4 border-b border-line py-3">
+                  <span className="w-8 text-sm text-eyebrow tabular-nums">{j.num}</span>
+                  <span className="font-display text-2xl font-medium">{j.label}</span>
+                </a>
+              </li>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
     </Section>
   )
 }

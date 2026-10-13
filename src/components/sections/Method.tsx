@@ -1,58 +1,75 @@
-import { Calculator, Workflow } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { method } from '../../data/research'
-import { AnimatedConnector } from '../ui/AnimatedConnector'
-import { FlowStack } from '../ui/FlowStack'
+import type { Source } from '../../data/research'
+import { ease } from '../../lib/utils'
 import { Reveal } from '../ui/Reveal'
 import { Section } from '../ui/Section'
 import { SectionHeader } from '../ui/SectionHeader'
 
-function Block({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children: ReactNode }) {
+interface ColumnProps {
+  label: string
+  headline: string
+  text: string
+  sources: Source[]
+  delay: number
+}
+
+function Column({ label, headline, text, sources, delay }: ColumnProps) {
   return (
-    <Reveal className="h-full">
-      <article className="h-full rounded-[2rem] border border-line bg-card p-8 transition-colors duration-500 hover:border-hot/60 sm:p-10">
-        <span className="flex size-12 items-center justify-center rounded-full border border-line text-accent">
-          <Icon className="size-5" strokeWidth={1.5} aria-hidden="true" />
-        </span>
-        <h3 className="mt-8 text-[11px] font-semibold tracking-[0.26em] text-eyebrow uppercase">{label}</h3>
-        {children}
-      </article>
+    <Reveal delay={delay}>
+      <p className="text-[11px] font-semibold tracking-[0.26em] text-eyebrow uppercase">{label}</p>
+      <h3 className="mt-4 font-display text-[clamp(1.8rem,3vw,2.5rem)] leading-tight font-medium text-balance">{headline}</h3>
+      <p className="mt-5 text-[15px] leading-relaxed text-muted">{text}</p>
+      <ul className="mt-8 list-none space-y-5 border-l border-line pl-6">
+        {sources.map((s) => (
+          <li key={s.cite}>
+            <p className="font-display text-xl text-accent italic">{s.cite}</p>
+            <p className="mt-1 text-[14px] leading-relaxed text-muted">{s.role}</p>
+          </li>
+        ))}
+      </ul>
     </Reveal>
   )
 }
 
-export function Method() {
+function Flow() {
+  const reduce = useReducedMotion()
   return (
-    <Section id="metodo" tone="dark" z={30}>
+    <div className="relative mt-24 md:mt-32">
+      <motion.span
+        aria-hidden="true"
+        className="absolute top-[0.55rem] right-0 left-0 hidden h-px origin-left bg-gradient-to-r from-transparent via-hot to-transparent md:block"
+        initial={reduce ? false : { scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.8, ease }}
+      />
+      <ol className="relative grid list-none gap-6 md:grid-cols-4">
+        {method.flow.map((f, i) => (
+          <Reveal key={f} delay={i * 0.15}>
+            <li className="md:text-center">
+              <span className="block size-[1.1rem] rounded-full bg-hot shadow-[0_0_20px_4px_rgba(56,200,255,0.55)] md:mx-auto" aria-hidden="true" />
+              <p className="mt-4 font-display text-3xl font-medium italic">{f}</p>
+            </li>
+          </Reveal>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+export function Method() {
+  const { quantitative: q, deductive: d } = method
+  return (
+    <Section id="metodo">
       <SectionHeader eyebrow="01 · Método" title="Medir primero. *Contrastar* después." />
-
-      <div className="mt-16 flex flex-col items-stretch md:mt-20 lg:flex-row">
-        <div className="lg:w-[46%]">
-          <Block icon={Calculator} label={method.quantitative.label}>
-            <p className="mt-4 font-display text-[1.7rem] leading-snug">{method.quantitative.text}</p>
-            <p className="mt-5 text-[15px] leading-relaxed text-muted">{method.quantitative.support}</p>
-          </Block>
-        </div>
-        <div className="lg:hidden">
-          <AnimatedConnector axis="v" className="py-2" size="3.5rem" />
-        </div>
-        <div className="hidden w-[8%] lg:flex">
-          <AnimatedConnector axis="h" className="flex-1 px-2" />
-        </div>
-        <div className="lg:w-[46%]">
-          <Block icon={Workflow} label={method.deductive.label}>
-            <p className="mt-4 font-display text-[1.7rem] leading-snug">{method.deductive.text}</p>
-          </Block>
-        </div>
+      <div className="mt-16 grid gap-16 md:mt-24 lg:grid-cols-2 lg:gap-24">
+        <Column label={q.label} headline={q.headline} text={q.text} sources={q.sources} delay={0} />
+        <Column label={d.label} headline={d.headline} text={d.text} sources={d.sources} delay={0.15} />
       </div>
-
-      <div className="mt-16 rounded-[2rem] border border-line bg-card px-6 py-10 sm:px-10 md:mt-20">
-        <FlowStack items={method.flow} layout="responsive" highlightLast nodeClassName="md:min-w-44" className="md:justify-between" />
-      </div>
-
+      <Flow />
       <Reveal className="mx-auto mt-20 max-w-3xl text-center">
-        <p className="font-display text-[clamp(1.6rem,3vw,2.25rem)] leading-snug text-balance italic">{method.closing}</p>
+        <p className="font-display text-[clamp(1.5rem,2.8vw,2.1rem)] leading-snug text-balance italic">{method.closing}</p>
       </Reveal>
     </Section>
   )

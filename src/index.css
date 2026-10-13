@@ -33,7 +33,7 @@ html {
 
 body {
   margin: 0;
-  background: #031433;
+  background: #020e2b;
   color: #F2F9FF;
   font-family: var(--font-sans);
   font-size: 16px;
@@ -57,57 +57,16 @@ body {
   border-radius: 6px;
 }
 
-/* ------------ Tonos de sección (sistema Matiz) ------------ */
-.tone-hero,
-.tone-dark,
-.tone-grape,
-.vars-dark {
-  --fg: #F2F9FF;
-  --muted: rgb(242 249 255 / 0.72);
-  --accent: #B9E3FF;
-  --eyebrow: #B9E3FF;
-  --line: rgb(185 227 255 / 0.24);
-  --card: rgb(242 249 255 / 0.055);
-  --hot: #38C8FF;
+/* ------------ Paleta global (aura Super Saiyan Blue) ------------ */
+:root {
+  --fg: #f2f9ff;
+  --muted: rgb(242 249 255 / 0.74);
+  --accent: #7fd8ff;
+  --eyebrow: #8fdcff;
+  --line: rgb(185 227 255 / 0.22);
+  --card: rgb(242 249 255 / 0.05);
+  --hot: #38c8ff;
   color: var(--fg);
-}
-
-.tone-light,
-.vars-light {
-  --fg: #031433;
-  --muted: rgb(3 20 51 / 0.74);
-  --accent: #0a6fd6;
-  --eyebrow: #0b4fb3;
-  --line: rgb(10 36 99 / 0.16);
-  --card: rgb(255 255 255 / 0.62);
-  --hot: #38C8FF;
-  color: var(--fg);
-}
-
-.tone-hero {
-  background:
-    radial-gradient(55% 45% at 92% 0%, rgb(185 227 255 / 0.16), transparent 70%),
-    radial-gradient(45% 40% at 0% 100%, rgb(56 200 255 / 0.18), transparent 70%),
-    radial-gradient(40% 50% at 70% 45%, rgb(30 144 255 / 0.28), transparent 70%),
-    linear-gradient(160deg, #1048b8, #0a2463 48%, #031433);
-}
-
-.tone-dark {
-  background:
-    radial-gradient(50% 40% at 92% 0%, rgb(185 227 255 / 0.14), transparent 70%),
-    radial-gradient(45% 38% at 0% 100%, rgb(56 200 255 / 0.15), transparent 70%),
-    #031433;
-}
-
-.tone-grape {
-  background:
-    radial-gradient(45% 35% at 85% 8%, rgb(185 227 255 / 0.11), transparent 70%),
-    radial-gradient(40% 35% at 8% 92%, rgb(56 200 255 / 0.1), transparent 70%),
-    #0a2463;
-}
-
-.tone-light {
-  background: linear-gradient(180deg, #F2F9FF 0%, #cfe6ff 100%);
 }
 
 /* ------------ Grano ------------ */

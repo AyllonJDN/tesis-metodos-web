@@ -5,7 +5,7 @@ import { meta } from '../../data/research'
 import { ease } from '../../lib/utils'
 import { Eyebrow } from '../ui/SectionHeader'
 import { Reveal } from '../ui/Reveal'
-import { Section } from '../ui/Section'
+import { Orcid } from '../ui/Orcid'
 import { WordReveal } from '../ui/WordReveal'
 
 const NODES = [
@@ -81,7 +81,7 @@ export function Hero() {
 
   return (
     <div ref={ref}>
-      <Section id="hero" tone="hero" z={10} stacked={false} className="flex min-h-[100svh] flex-col justify-between gap-12 pt-32 pb-24 md:py-0 md:pt-40 md:pb-32">
+      <section id="hero" className="relative mx-auto flex w-full max-w-[1320px] px-5 sm:px-8 md:px-10"><div className="flex min-h-[100svh] w-full flex-col justify-between gap-12 pt-32 pb-16 md:pt-40 md:pb-14">
         <motion.div
           aria-hidden="true"
           style={reduce ? undefined : { y: yBack }}
@@ -109,7 +109,7 @@ export function Hero() {
         <motion.div style={reduce ? undefined : { y: yFront }} className="relative">
           <Reveal className="flex items-center gap-5">
             <img src={usilLogo} alt="Universidad San Ignacio de Loyola (USIL)" width={148} height={148} className="size-14 rounded-xl shadow-[0_10px_30px_-10px_rgba(56,200,255,0.55)] sm:size-16" />
-            <Eyebrow>{meta.eyebrow}</Eyebrow>
+            <div><p className="text-[11px] font-semibold tracking-[0.2em] text-peri uppercase">{meta.university}</p><Eyebrow className="mt-2">{meta.eyebrow}</Eyebrow></div>
           </Reveal>
           <WordReveal
             as="h1"
@@ -122,6 +122,7 @@ export function Hero() {
         <div className="relative grid items-end gap-10 md:grid-cols-12">
           <Reveal delay={0.9} className="md:col-span-5">
             <p className="max-w-md text-base leading-relaxed text-muted sm:text-lg">{meta.subtitle}</p>
+            <p className="mt-5 max-w-md text-[13px] leading-relaxed text-muted/80">{meta.degree}</p>
           </Reveal>
           <div className="md:col-span-7">
             <Constellation />
@@ -130,32 +131,39 @@ export function Hero() {
 
         <Reveal delay={1.2} className="relative">
           <div className="flex flex-col gap-6 border-t border-line pt-6 md:flex-row md:items-end md:justify-between">
-            <dl className="grid gap-x-12 gap-y-3 text-sm sm:grid-cols-3">
+            <dl className="grid gap-x-12 gap-y-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <dt className="sr-only">Autor</dt>
-                <dd className="font-display text-xl font-medium">{meta.author}</dd>
+                <dt className="text-[10px] tracking-[0.24em] text-eyebrow uppercase">Autor</dt>
+                <dd className="mt-1 font-display text-xl font-medium">{meta.author.name}</dd>
+                <Orcid id={meta.author.orcid} />
               </div>
               <div>
-                <dt className="sr-only">Carrera</dt>
-                <dd className="text-muted">{meta.career}</dd>
+                <dt className="text-[10px] tracking-[0.24em] text-eyebrow uppercase">Asesora</dt>
+                <dd className="mt-1 font-display text-xl font-medium">{meta.advisor.name}</dd>
+                <Orcid id={meta.advisor.orcid} />
               </div>
               <div>
-                <dt className="sr-only">Lugar y año</dt>
-                <dd className="text-muted">{meta.place}</dd>
+                <dt className="text-[10px] tracking-[0.24em] text-eyebrow uppercase">Carrera</dt>
+                <dd className="mt-1 text-muted">{meta.career}</dd>
+                <dd className="text-muted">{meta.faculty}</dd>
+              </div>
+              <div>
+                <dt className="text-[10px] tracking-[0.24em] text-eyebrow uppercase">Lugar y año</dt>
+                <dd className="mt-1 text-muted">{meta.place}</dd>
               </div>
             </dl>
             <a
               href="#recorrido"
               className="group flex items-center gap-4 text-[11px] font-semibold tracking-[0.26em] text-peri uppercase"
             >
-              Scroll para explorar
+              Scroll
               <span className="relative block h-10 w-px overflow-hidden bg-line">
                 <span className="scroll-hint absolute inset-0 bg-coral" />
               </span>
             </a>
           </div>
         </Reveal>
-      </Section>
+      </div></section>
     </div>
   )
 }

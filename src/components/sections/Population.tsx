@@ -1,154 +1,142 @@
-import { motion, useReducedMotion } from 'framer-motion'
-import { CircleHelp } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
-import usilPhoto from '../../assets/usil-ventures.webp'
-import upPhoto from '../../assets/emprende-up.webp'
-import utecPhoto from '../../assets/utec-ventures.webp'
-import { incubators, population } from '../../data/research'
-import { cn, ease, seeded } from '../../lib/utils'
-import { AnimatedConnector } from '../ui/AnimatedConnector'
+import emprendeUp from '../../assets/emprende-up.webp'
+import usilVentures from '../../assets/usil-ventures.webp'
+import utecVentures from '../../assets/utec-ventures.webp'
+import { incubators, population, sample } from '../../data/research'
+import { cn } from '../../lib/utils'
 import { Reveal } from '../ui/Reveal'
-import { Section } from '../ui/Section'
+import { Fade, ScrollStage } from '../ui/ScrollStage'
 import { SectionHeader } from '../ui/SectionHeader'
 
-const DOTS = 30
+const photos = [
+  { src: usilVentures, alt: 'Visita a USIL Ventures' },
+  { src: emprendeUp, alt: 'Encuentro con el equipo de Emprende UP' },
+  { src: utecVentures, alt: 'Visita a UTEC Ventures' },
+]
 
-const PHOTOS: Record<string, { src: string; alt: string; pos: string }> = {
-  'USIL Ventures': { src: usilPhoto, alt: 'Visita a USIL Ventures', pos: 'object-[50%_20%]' },
-  'Emprende UP': { src: upPhoto, alt: 'Encuentro con el equipo de Emprende UP', pos: 'object-[50%_50%]' },
-  'UTEC Ventures': { src: utecPhoto, alt: 'Visita a UTEC Ventures', pos: 'object-[50%_60%]' },
+/** Foto completa (sin recortes) sobre su propio reflejo desenfocado. */
+function Photo({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className="relative h-[40svh] w-full overflow-hidden rounded-[2rem] lg:h-[68svh]">
+      <img src={src} alt="" aria-hidden="true" className="absolute inset-0 size-full scale-125 object-cover opacity-60 blur-2xl" />
+      <div className="absolute inset-0 bg-grape-deep/30" />
+      <img src={src} alt={alt} className="relative size-full object-contain" />
+    </div>
+  )
 }
 
-/** Nube decorativa de estudiantes con una selección aleatoria sutil. */
-function Cluster({ name, seed }: { name: string; seed: number }) {
-  const reduce = useReducedMotion()
-  const dots = useMemo(() => {
-    const rnd = seeded(seed)
-    return Array.from({ length: DOTS }, () => ({ x: 8 + rnd() * 84, y: 8 + rnd() * 84 }))
-  }, [seed])
-  const [picked, setPicked] = useState<number[]>([4, 13, 22])
-
-  useEffect(() => {
-    if (reduce) return
-    const pick = () => {
-      const set = new Set<number>()
-      while (set.size < 3) set.add(Math.floor(Math.random() * DOTS))
-      setPicked([...set])
-    }
-    const id = window.setInterval(pick, 2200 + seed * 7)
-    return () => window.clearInterval(id)
-  }, [reduce, seed])
-
+function Criteria({ title, items, tone }: { title: string; items: string[]; tone: 'in' | 'out' }) {
   return (
-    <figure>
-      <svg viewBox="0 0 100 100" className="aspect-square w-full" role="img" aria-label={`Estudiantes de ${name}`}>
-        <circle cx="50" cy="50" r="49" fill="none" stroke="#B9E3FF" strokeOpacity="0.2" strokeDasharray="1 3" />
-        {dots.map((d, i) => {
-          const on = picked.includes(i)
-          return (
-            <circle
-              key={i}
-              cx={d.x}
-              cy={d.y}
-              r={on ? 3.4 : 1.9}
-              fill={on ? '#38C8FF' : '#B9E3FF'}
-              fillOpacity={on ? 1 : 0.5}
-              style={{ transition: 'all 0.9s cubic-bezier(0.22,1,0.36,1)' }}
-            />
-          )
-        })}
-      </svg>
-      <figcaption className="mt-2 text-center text-[11px] font-semibold tracking-[0.2em] text-muted uppercase">
-        {name}
-      </figcaption>
-    </figure>
+    <Reveal>
+      <p className="text-[11px] font-semibold tracking-[0.26em] text-eyebrow uppercase">{title}</p>
+      <ul className="mt-5 list-none space-y-3">
+        {items.map((x) => (
+          <li key={x} className="flex gap-3 text-[15px] leading-snug text-muted">
+            <span aria-hidden="true" className={cn('mt-[0.2em] font-display text-lg leading-none', tone === 'in' ? 'text-hot' : 'text-muted/60')}>
+              {tone === 'in' ? '+' : '–'}
+            </span>
+            {x}
+          </li>
+        ))}
+      </ul>
+    </Reveal>
   )
 }
 
 export function Population() {
-  const reduce = useReducedMotion()
   return (
-    <Section id="poblacion" tone="dark" z={70}>
-      <SectionHeader
-        eyebrow="04 · Población"
-        title="El universo está distribuido entre *tres incubadoras*"
-        lead={population.text}
-      />
+    <section id="poblacion" className="relative">
+      <div className="mx-auto max-w-[1320px] px-5 pt-24 sm:px-8 md:px-10 md:pt-36">
+        <SectionHeader eyebrow="06 · Población" title="El universo está distribuido entre *tres incubadoras*" lead={population.text} />
 
-      <div className="mt-16 md:mt-20">
-        <ul className="grid list-none gap-4 md:grid-cols-3 md:gap-6">
-          {incubators.map((name, i) => (
-            <motion.li
-              key={name}
-              initial={reduce ? false : { opacity: 0, y: 26, filter: 'blur(8px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-              transition={{ duration: 0.9, delay: i * 0.12, ease }}
-              className="group flex flex-col overflow-hidden rounded-[2rem] border border-line bg-card transition-colors duration-500 hover:border-hot/70"
-            >
-              <img
-                src={PHOTOS[name].src}
-                alt={PHOTOS[name].alt}
-                loading="lazy"
-                className={cn('aspect-[4/3] w-full object-cover md:aspect-[4/5]', PHOTOS[name].pos)}
-              />
-              <div className="flex items-center gap-3 px-6 py-5">
-                <span className="size-3 flex-none rounded-full bg-hot shadow-[0_0_14px_3px_rgba(56,200,255,0.55)]" aria-hidden="true" />
-                <span className="font-display text-[1.7rem] leading-none font-medium">{name}</span>
+        <div className="mt-16 grid gap-12 md:mt-20 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <h3 className="font-display text-[clamp(1.9rem,3.2vw,2.6rem)] leading-tight font-medium">{population.undetermined}</h3>
+            <p className="mt-5 text-[15px] leading-relaxed text-muted">{population.undeterminedText}</p>
+          </Reveal>
+          <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7">
+            <Criteria title="Se incluye" items={population.include} tone="in" />
+            <Criteria title="Se excluye" items={population.exclude} tone="out" />
+            <Reveal className="sm:col-span-2">
+              <p className="border-l border-line pl-5 text-[13px] leading-relaxed text-accent italic">{population.criteriaNote}</p>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+
+      <ScrollStage count={incubators.length} perItem={85}>
+        {(active) => (
+          <div className="mx-auto grid w-full max-w-[1320px] px-5 sm:px-8 md:px-10">
+            {incubators.map((name, i) => {
+              const d = sample.distribution[i]
+              return (
+                <Fade key={name} on={active === i}>
+                  <div
+                    className={cn(
+                      'grid items-center gap-6 lg:grid-cols-12 lg:gap-16',
+                      i % 2 === 1 && 'lg:[&>*:first-child]:order-2',
+                    )}
+                  >
+                    <div className="lg:col-span-7">
+                      <Photo {...photos[i]} />
+                    </div>
+                    <div className="lg:col-span-5">
+                      <p className="text-[11px] font-semibold tracking-[0.26em] text-eyebrow uppercase">
+                        Incubadora {i + 1} de {incubators.length}
+                      </p>
+                      <h3 className="mt-3 font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-none font-medium italic">{name}</h3>
+                      <p className="mt-5 flex items-baseline gap-3">
+                        <span className="font-display text-5xl tabular-nums">{d.n}</span>
+                        <span className="text-sm text-muted">estudiantes en la muestra · {d.pct.toFixed(1)} %</span>
+                      </p>
+                      <ol className="mt-8 flex list-none gap-2" aria-hidden="true">
+                        {incubators.map((n, k) => (
+                          <li key={n} className={cn('h-px flex-1 transition-all duration-700', active === k ? 'bg-hot' : 'bg-line')} />
+                        ))}
+                      </ol>
+                    </div>
+                  </div>
+                </Fade>
+              )
+            })}
+          </div>
+        )}
+      </ScrollStage>
+
+      <div className="mx-auto max-w-[1320px] px-5 pb-24 sm:px-8 md:px-10 md:pb-36">
+        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-6">
+            <p className="text-[11px] font-semibold tracking-[0.26em] text-eyebrow uppercase">{population.samplingLabel}</p>
+            <h3 className="mt-3 font-display text-[clamp(2rem,3.6vw,2.9rem)] leading-tight font-medium">{population.samplingType}</h3>
+            <p className="mt-5 text-[15px] leading-relaxed text-muted">{population.samplingText}</p>
+          </Reveal>
+          <Reveal delay={0.15} className="lg:col-span-6">
+            <p className="text-[12px] text-accent italic">Hernández-Sampieri y Mendoza (2018) distinguen dos grandes grupos</p>
+            <div className="mt-6 grid grid-cols-2 gap-8">
+              <div>
+                <p className="text-[11px] font-semibold tracking-[0.2em] text-eyebrow uppercase">Probabilístico</p>
+                <ul className="mt-4 list-none space-y-2">
+                  {population.probabilistic.map((x, i) => (
+                    <li key={x} className={cn('font-display text-xl', i === 0 ? 'text-hot' : 'text-muted')}>
+                      {x}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </motion.li>
-          ))}
-        </ul>
-
-        <div className="hidden md:block" aria-hidden="true">
-          <svg viewBox="0 0 900 90" preserveAspectRatio="none" className="h-20 w-full">
-            {['M150 0 C150 55, 450 35, 450 90', 'M450 0 L450 90', 'M750 0 C750 55, 450 35, 450 90'].map((d, i) => (
-              <motion.path
-                key={d}
-                d={d}
-                fill="none"
-                stroke="#38C8FF"
-                strokeWidth="1.2"
-                vectorEffect="non-scaling-stroke"
-                initial={reduce ? false : { pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.4, delay: 0.3 + i * 0.15, ease }}
-              />
-            ))}
-          </svg>
+              <div>
+                <p className="text-[11px] font-semibold tracking-[0.2em] text-muted uppercase">No probabilístico</p>
+                <ul className="mt-4 list-none space-y-2">
+                  {population.nonProbabilistic.map((x) => (
+                    <li key={x} className="font-display text-xl text-muted/60">
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p className="mt-6 text-[13px] leading-relaxed text-muted">{population.extra}</p>
+          </Reveal>
         </div>
-        <div className="md:hidden">
-          <AnimatedConnector axis="v" className="items-center" size="3rem" />
-        </div>
-
-        <Reveal className="mx-auto max-w-2xl">
-          <div className="rounded-[2rem] border border-dashed border-hot/70 bg-card p-8 text-center sm:p-10">
-            <CircleHelp className="mx-auto size-7 text-hot" strokeWidth={1.4} aria-hidden="true" />
-            <h3 className="mt-4 font-display text-[clamp(1.9rem,3.5vw,2.6rem)] leading-tight font-medium uppercase tracking-[0.04em]">
-              {population.undetermined}
-            </h3>
-            <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-muted">{population.undeterminedText}</p>
-          </div>
-        </Reveal>
       </div>
-
-      <div className="mt-24 grid items-center gap-12 md:mt-32 md:grid-cols-12 md:gap-16">
-        <Reveal className="md:col-span-5">
-          <p className="text-[11px] font-semibold tracking-[0.26em] text-eyebrow uppercase">{population.samplingLabel}</p>
-          <h3 className="mt-3 font-display text-[clamp(2rem,3.6vw,2.9rem)] leading-tight font-medium">
-            {population.samplingType}
-          </h3>
-          <p className="mt-5 text-[15px] leading-relaxed text-muted">{population.samplingText}</p>
-        </Reveal>
-        <Reveal delay={0.15} className="md:col-span-7">
-          <div className={cn('grid grid-cols-3 gap-3 sm:gap-8')}>
-            {incubators.map((n, i) => (
-              <Cluster key={n} name={n} seed={11 + i * 17} />
-            ))}
-          </div>
-        </Reveal>
-      </div>
-    </Section>
+    </section>
   )
 }

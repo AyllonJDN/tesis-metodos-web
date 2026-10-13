@@ -1,66 +1,43 @@
-import { motion, useReducedMotion } from 'framer-motion'
-import { BookMarked } from 'lucide-react'
 import { researchType } from '../../data/research'
-import { ease } from '../../lib/utils'
-import { FlowStack } from '../ui/FlowStack'
-import { Reveal } from '../ui/Reveal'
-import { Section } from '../ui/Section'
+import { cn } from '../../lib/utils'
+import { Fade, ScrollStage } from '../ui/ScrollStage'
 import { SectionHeader } from '../ui/SectionHeader'
-import { WordReveal } from '../ui/WordReveal'
 
 export function ResearchType() {
-  const reduce = useReducedMotion()
+  const defs = researchType.definitions
+  const labels = [...defs.map((d) => d.cite), 'En esta tesis']
   return (
-    <Section id="tipo" tone="light" z={40}>
-      <SectionHeader eyebrow="Tipo" title="Generar conocimiento antes de *intervenir*" />
-
-      <Reveal className="relative mt-16 vars-dark overflow-hidden rounded-[2.25rem] bg-grape p-8 sm:p-12 md:mt-20 md:p-16">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 400 400"
-          className="spin-slow pointer-events-none absolute -top-24 -right-24 w-[26rem] opacity-60"
-        >
-          <g fill="none" stroke="#B9E3FF" strokeOpacity="0.28">
-            <circle cx="200" cy="200" r="190" strokeDasharray="2 8" />
-            <circle cx="200" cy="200" r="130" />
-            <circle cx="200" cy="200" r="70" strokeDasharray="2 8" />
-          </g>
-          <circle cx="390" cy="200" r="5" fill="#38C8FF" />
-          <circle cx="200" cy="70" r="4" fill="#B9E3FF" />
-        </svg>
-        <WordReveal
-          as="p"
-          text={researchType.headline}
-          className="relative text-[clamp(3rem,10.5vw,9rem)] leading-[0.92]"
-        />
-        <div className="relative mt-12 md:mt-16">
-          <FlowStack
-            items={researchType.steps}
-            layout="responsive"
-            highlightLast
-            className="md:justify-between"
-            nodeClassName="md:min-w-52"
-          />
-        </div>
-      </Reveal>
-
-      <div className="mt-14 grid gap-10 md:grid-cols-12 md:gap-16">
-        <Reveal className="md:col-span-7">
-          <p className="font-display text-[clamp(1.5rem,2.6vw,2rem)] leading-snug">{researchType.text}</p>
-        </Reveal>
-        <Reveal delay={0.15} className="md:col-span-5">
-          <motion.aside
-            className="flex gap-4 border-l-2 border-hot pl-5"
-            initial={reduce ? false : { opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, ease }}
-          >
-            <BookMarked className="mt-1 size-5 flex-none text-hot" strokeWidth={1.5} aria-hidden="true" />
-            <p className="text-sm leading-relaxed text-muted">{researchType.citation}</p>
-          </motion.aside>
-        </Reveal>
+    <section id="tipo" className="relative">
+      <div className="mx-auto max-w-[1320px] px-5 pt-24 sm:px-8 md:px-10 md:pt-36">
+        <SectionHeader eyebrow="02 · Tipo de investigación" title={researchType.headline} lead={researchType.intro} />
       </div>
-    </Section>
+      <ScrollStage count={labels.length} perItem={60}>
+        {(active) => (
+          <div className="mx-auto grid w-full max-w-[1320px] gap-10 px-5 sm:px-8 md:px-10 lg:grid-cols-12 lg:gap-16">
+            <ol className="flex list-none gap-5 lg:col-span-4 lg:flex-col lg:gap-6">
+              {labels.map((c, i) => (
+                <li key={c} className={cn('flex items-center gap-4 transition-all duration-700', active === i ? 'opacity-100' : 'opacity-35')}>
+                  <span className={cn('h-px bg-hot transition-all duration-700', active === i ? 'w-10' : 'w-4')} />
+                  <span className="hidden font-display text-xl sm:inline">{c}</span>
+                  <span className="font-display text-xl sm:hidden">{i + 1}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="grid lg:col-span-8">
+              {defs.map((d, i) => (
+                <Fade key={d.cite} on={active === i}>
+                  <p className="font-display text-[clamp(1.6rem,3.2vw,2.7rem)] leading-snug text-balance">“{d.quote}”</p>
+                  <p className="mt-6 text-sm tracking-wide text-accent">— {d.cite}</p>
+                </Fade>
+              ))}
+              <Fade on={active === defs.length}>
+                <p className="text-[11px] font-semibold tracking-[0.26em] text-eyebrow uppercase">Aplicación a esta tesis</p>
+                <p className="mt-5 font-display text-[clamp(1.6rem,3.2vw,2.7rem)] leading-snug text-balance">{researchType.application}</p>
+              </Fade>
+            </div>
+          </div>
+        )}
+      </ScrollStage>
+    </section>
   )
 }
