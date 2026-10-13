@@ -1,0 +1,159 @@
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
+import { meta } from '../../data/research'
+import { ease } from '../../lib/utils'
+import { Eyebrow } from '../ui/SectionHeader'
+import { Reveal } from '../ui/Reveal'
+import { Section } from '../ui/Section'
+import { WordReveal } from '../ui/WordReveal'
+
+const NODES = [
+  { label: 'Ecosistema', x: 18, y: 63 },
+  { label: 'Estudiante', x: 50, y: 30 },
+  { label: 'Oportunidad', x: 82, y: 63 },
+]
+const PATHS = ['M115 190 C 190 190, 230 90, 320 90', 'M320 90 C 410 90, 450 190, 525 190']
+
+function Constellation() {
+  const reduce = useReducedMotion()
+  return (
+    <div className="relative aspect-[640/300] w-full" role="img" aria-label="Ecosistema, estudiante, oportunidad">
+      <svg viewBox="0 0 640 300" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
+        {PATHS.map((d, i) => (
+          <g key={d}>
+            <motion.path
+              d={d}
+              fill="none"
+              stroke="#C4D3F7"
+              strokeOpacity="0.55"
+              strokeWidth="1.2"
+              strokeDasharray="2 6"
+              initial={reduce ? false : { pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 1.8, delay: 1.2 + i * 0.7, ease }}
+            />
+            {!reduce && (
+              <circle r="3.5" fill="#F47358">
+                <animateMotion dur="4.5s" begin={`${3 + i * 1.2}s`} repeatCount="indefinite" path={d} />
+              </circle>
+            )}
+          </g>
+        ))}
+        {NODES.map((n, i) => (
+          <g key={n.label} transform={`translate(${(n.x / 100) * 640} ${(n.y / 100) * 300})`}>
+            {!reduce && <circle r="9" fill="none" stroke="#F47358" strokeWidth="1" className="halo" style={{ animationDelay: `${i * 0.9}s` }} />}
+            <motion.circle
+              r="9"
+              fill={i === 1 ? '#F47358' : '#2A0615'}
+              stroke={i === 1 ? '#F47358' : '#C4D3F7'}
+              strokeWidth="1.5"
+              initial={reduce ? false : { scale: 0 }}
+              animate={{ scale: 1 }}
+              style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+              transition={{ duration: 0.9, delay: 0.9 + i * 0.6, ease }}
+            />
+          </g>
+        ))}
+      </svg>
+      {NODES.map((n, i) => (
+        <motion.span
+          key={n.label}
+          className="absolute -translate-x-1/2 text-[10px] font-semibold tracking-[0.16em] whitespace-nowrap text-peri uppercase sm:text-[11px] sm:tracking-[0.24em]"
+          style={{ left: `${n.x}%`, top: `${n.y + (i === 1 ? -12 : 9)}%` }}
+          initial={reduce ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1.3 + i * 0.6, ease }}
+        >
+          {n.label}
+        </motion.span>
+      ))}
+    </div>
+  )
+}
+
+export function Hero() {
+  const ref = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const yBack = useTransform(scrollYProgress, [0, 1], [0, 140])
+  const yFront = useTransform(scrollYProgress, [0, 1], [0, -50])
+
+  return (
+    <div ref={ref}>
+      <Section id="hero" tone="hero" z={10} stacked={false} className="flex min-h-[100svh] flex-col justify-between gap-12 pt-32 pb-10 md:py-0 md:pt-40 md:pb-12">
+        <motion.div
+          aria-hidden="true"
+          style={reduce ? undefined : { y: yBack }}
+          className="pointer-events-none absolute inset-0 -z-0"
+        >
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" className="size-full">
+            <g fill="none" stroke="#C4D3F7" strokeOpacity="0.14">
+              <circle cx="1180" cy="260" r="260" />
+              <circle cx="1180" cy="260" r="380" strokeDasharray="3 9" />
+              <circle cx="1180" cy="260" r="520" />
+              <circle cx="120" cy="820" r="180" strokeDasharray="3 9" />
+            </g>
+            <g fill="#C4D3F7" fillOpacity="0.5">
+              <circle cx="1180" cy="0" r="4" />
+              <circle cx="920" cy="260" r="3" />
+              <circle cx="1440" cy="260" r="3" />
+              <circle cx="300" cy="820" r="3" />
+            </g>
+          </svg>
+          <span className="float-y absolute top-[28%] right-[10%] size-3 rounded-full bg-coral/80" />
+          <span className="float-y absolute top-[62%] left-[6%] size-2 rounded-full bg-peri/70 [animation-delay:-2s]" />
+          <span className="float-y absolute top-[18%] left-[44%] size-1.5 rounded-full bg-cream/60 [animation-delay:-4s]" />
+        </motion.div>
+
+        <motion.div style={reduce ? undefined : { y: yFront }} className="relative">
+          <Reveal>
+            <Eyebrow>{meta.eyebrow}</Eyebrow>
+          </Reveal>
+          <WordReveal
+            as="h1"
+            text={meta.title}
+            delay={0.2}
+            className="mt-8 text-[clamp(2.75rem,7.2vw,5.5rem)] leading-[0.98]"
+          />
+        </motion.div>
+
+        <div className="relative grid items-end gap-10 md:grid-cols-12">
+          <Reveal delay={0.9} className="md:col-span-5">
+            <p className="max-w-md text-base leading-relaxed text-muted sm:text-lg">{meta.subtitle}</p>
+          </Reveal>
+          <div className="md:col-span-7">
+            <Constellation />
+          </div>
+        </div>
+
+        <Reveal delay={1.2} className="relative">
+          <div className="flex flex-col gap-6 border-t border-line pt-6 md:flex-row md:items-end md:justify-between">
+            <dl className="grid gap-x-12 gap-y-3 text-sm sm:grid-cols-3">
+              <div>
+                <dt className="sr-only">Autor</dt>
+                <dd className="font-display text-xl font-medium">{meta.author}</dd>
+              </div>
+              <div>
+                <dt className="sr-only">Carrera</dt>
+                <dd className="text-muted">{meta.career}</dd>
+              </div>
+              <div>
+                <dt className="sr-only">Lugar y año</dt>
+                <dd className="text-muted">{meta.place}</dd>
+              </div>
+            </dl>
+            <a
+              href="#recorrido"
+              className="group flex items-center gap-4 text-[11px] font-semibold tracking-[0.26em] text-peri uppercase"
+            >
+              Scroll para explorar
+              <span className="relative block h-10 w-px overflow-hidden bg-line">
+                <span className="scroll-hint absolute inset-0 bg-coral" />
+              </span>
+            </a>
+          </div>
+        </Reveal>
+      </Section>
+    </div>
+  )
+}
