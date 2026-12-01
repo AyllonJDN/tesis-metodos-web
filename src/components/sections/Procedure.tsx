@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, useScroll } from 'framer-motion'
 import { useRef } from 'react'
-import { procedure } from '../../data/research'
+import { ethics, procedure } from '../../data/research'
 import { cn } from '../../lib/utils'
 import { Reveal } from '../ui/Reveal'
 import { Section } from '../ui/Section'
@@ -13,7 +13,7 @@ export function Procedure() {
 
   return (
     <Section id="procedimiento">
-      <SectionHeader eyebrow="11 · Procedimiento" title="Cinco pasos, del permiso de la incubadora al *análisis*" />
+      <SectionHeader eyebrow="12 · Procedimiento" title="Cuatro pasos, del formulario a la *base de datos*" />
 
       <ol ref={ref} className="relative mx-auto mt-16 max-w-4xl list-none md:mt-24">
         <span aria-hidden="true" className="absolute top-2 bottom-2 left-[0.55rem] w-px bg-line md:left-1/2" />
@@ -35,6 +35,21 @@ export function Procedure() {
           </Reveal>
         ))}
       </ol>
+
+      <div className="mt-28 border-t border-line pt-12 md:mt-36">
+        <Reveal>
+          <p className="text-[11px] font-semibold tracking-[0.26em] text-eyebrow uppercase">Ética durante todo el proceso</p>
+          <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-accent italic">{ethics.intro}</p>
+        </Reveal>
+        <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {ethics.items.map((e, i) => (
+            <Reveal key={e.name} delay={i * 0.1}>
+              <dt className="font-display text-2xl font-medium italic">{e.name}</dt>
+              <dd className="mt-2 text-[14px] leading-relaxed text-muted">{e.text}</dd>
+            </Reveal>
+          ))}
+        </dl>
+      </div>
     </Section>
   )
 }

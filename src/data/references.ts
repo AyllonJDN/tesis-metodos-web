@@ -3,11 +3,27 @@ export interface Reference {
   url: string | null
 }
 
-/** Referencias bibliográficas del documento del 13 de octubre (orden alfabético). */
+/** Referencias bibliográficas de la tesis final (orden alfabético). */
 export const references: Reference[] = [
+  {
+    "text": "Adeel, S., Daniel, A. D., & Botelho, A. (2023). The effect of entrepreneurship education on the determinants of entrepreneurial behaviour among higher education students: A multi-group analysis. Journal of Innovation & Knowledge, 8(1), 100324.",
+    "url": "https://doi.org/10.1016/j.jik.2023.100324"
+  },
+  {
+    "text": "Aiken, L. R. (1980). Content validity and reliability of single items or questionnaires. Educational and Psychological Measurement, 40(4), 955-959.",
+    "url": "https://doi.org/10.1177/001316448004000419"
+  },
+  {
+    "text": "Al-Ayed, S. (2024). Effect of digital opportunity recognition on students' digital entrepreneurial intentions and behavior. Problems and Perspectives in Management, 22(1), 673-686.",
+    "url": "https://doi.org/10.21511/ppm.22(1).2024.53"
+  },
   {
     "text": "Amabile, T. M. (1983). The social psychology of creativity: A componential conceptualization. Journal of Personality and Social Psychology, 45(2), 357-376.",
     "url": "https://doi.org/10.1037/0022-3514.45.2.357"
+  },
+  {
+    "text": "Araujo, C. F., Karami, M., Tang, J., Roldan, L. B., & Aita dos Santos, J. (2023). Entrepreneurial alertness: A meta-analysis and empirical review. Journal of Business Venturing Insights, 19, e00394.",
+    "url": "https://doi.org/10.1016/j.jbvi.2023.e00394"
   },
   {
     "text": "Ardichvili, A., Cardozo, R., & Ray, S. (2003). A theory of entrepreneurial opportunity identification and development. Journal of Business Venturing, 18(1), 105-123.",
@@ -66,8 +82,8 @@ export const references: Reference[] = [
     "url": "https://doi.org/10.18845/te.v16i2.6167"
   },
   {
-    "text": "GEM 2024/2025 Global Report: Entrepreneurship Reality Check. (s. f.).",
-    "url": null
+    "text": "GEM (Global Entrepreneurship Monitor). (2025). Global Entrepreneurship Monitor 2024/2025 Global Report: Entrepreneurship Reality Check. Global Entrepreneurship Research Association (GERA).",
+    "url": "https://www.gemconsortium.org/reports"
   },
   {
     "text": "González-Betanzos, F., Quiñonez-Tapia, F., & Vargas-Garduño, M. D. L. (2023). Propiedades psicométricas de la Escala de Autoeficacia Empresarial en universitarios de México. Revista de Métodos Cuantitativos para la Economía y la Empresa, 35, 118-135.",
@@ -82,7 +98,7 @@ export const references: Reference[] = [
     "url": "https://doi.org/10.5281/ZENODO.20750443"
   },
   {
-    "text": "Isenberg, D. J. (2010). How to Start an Entrepreneurial Revolution.",
+    "text": "Isenberg, D. J. (2010). How to start an entrepreneurial revolution. Harvard Business Review, 88(6), 40-50.",
     "url": null
   },
   {
@@ -90,20 +106,40 @@ export const references: Reference[] = [
     "url": "https://doi.org/10.52080/rvgluz.30.112.4"
   },
   {
+    "text": "Laydes, M., Vásquez, M., Cruz-Tarrillo, J., & Diaz, R. A. (2024). Business education, innovation skills as predictors of entrepreneurial self-efficacy in university students. Journal of Business Economics and Management, 25(4), 612-627.",
+    "url": "https://doi.org/10.3846/jbem.2024.21689"
+  },
+  {
     "text": "Li, Y., Cao, K., & Jenatabadi, H. S. (2023). Effect of entrepreneurial education and creativity on entrepreneurial intention in college students: Mediating entrepreneurial inspiration, mindset, and self-efficiency. Frontiers in Psychology, 14, 1240910.",
     "url": "https://doi.org/10.3389/fpsyg.2023.1240910"
+  },
+  {
+    "text": "Lucarelli, C., Marinelli, N., Micozzi, A., Zifaro, M., Palazzo, M., & Ferri, A. (2025). Dynamic interactions between entrepreneurial domains and outcomes: The evolution of innovation ecosystems. Journal of Innovation & Knowledge, 10(3), 100696.",
+    "url": "https://doi.org/10.1016/j.jik.2025.100696"
   },
   {
     "text": "Maguiña-Ballón, A. (2026). Educación superior en la formación emprendedora de estudiantes peruanos: Revisión de la literatura. Revista Universidad y Empresa, 28(51esp), 1-30.",
     "url": "https://doi.org/10.12804/revistas.urosario.edu.co/empresa/a.16383"
   },
   {
+    "text": "McDonald, R. P. (1999). Test theory: A unified treatment. Lawrence Erlbaum Associates.",
+    "url": null
+  },
+  {
+    "text": "Merino-Soto, C. (2023). Coeficientes V de Aiken: diferencias en los juicios de validez de contenido. MHSalud, 20(1), 23-32.",
+    "url": "https://doi.org/10.15359/mhs.20-1.3"
+  },
+  {
     "text": "Ñaupas Paitán, H., Valderrama Mendoza, S., Palacios Vilela, J. J., & Romero Delgado, H. (2018). Metodología de la investigación cuantitativa-cualitativa y redacción de la tesis (5a ed.). Ediciones de la U.",
     "url": null
   },
   {
-    "text": "Paricahua, E. W. P., & Padilla, J. M. C. (2022). The Mediating Role of the Entrepreneurial Ecosystem in the Entrepreneurial Personality and Green Entrepreneurship: The Case of Peruvian’s University Students.",
+    "text": "Paricahua, E. W. P., Cruz Padilla, J. M., Carranco Madrid, S. del P., Sotelo Muñoz, S. A., Reyes Acevedo, J. E., Sanchez Fernandez, J. D., Merino Quispe, I., Arias-Gonzáles, J. L., Castillo-Acobo, R. Y., Cáceres-Chávez, M. del R., & García Tarazona, J. O. (2022). The mediating role of the entrepreneurial ecosystem in the entrepreneurial personality and green entrepreneurship: The case of Peruvian's university students. AgBioForum, 24(3), 43-53.",
     "url": null
+  },
+  {
+    "text": "Queissner, M., Stolz, L., & Weiss, M. (2025). A meta-analysis of entrepreneurial ecosystem elements and entrepreneurial activity. Small Business Economics, 64(4), 1817-1847.",
+    "url": "https://doi.org/10.1007/s11187-024-00953-9"
   },
   {
     "text": "Rodríguez Matto, C. M., Alcalá Martínez, A. T., & Alderete Velita, J. J. (2024). Ecosistema emprendedor y su impacto en la consolidación de emprendimientos en Lima Metropolitana. Revista Venezolana de Gerencia, 29(Especial 1), 1680-1698.",
@@ -136,5 +172,9 @@ export const references: Reference[] = [
   {
     "text": "Véliz Palomino, J. C., Pimentel Bernal, P. M., & Arana Barbier, P. J. (2023). Identificación de factores sociales y económicos que influyen en el emprendimiento mediante un modelo de ecuaciones estructurales. Contaduría y Administración, 68(4), 413.",
     "url": "https://doi.org/10.22201/fca.24488410e.2023.4823"
+  },
+  {
+    "text": "Wach, K., & Bilan, S. (2023). Creativity of students in favour of their entrepreneurial intentions: Empirical evidence from Poland. Creativity Studies, 16(1), 211-224.",
+    "url": "https://doi.org/10.3846/cs.2023.15028"
   }
 ]

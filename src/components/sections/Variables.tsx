@@ -72,7 +72,7 @@ export function Variables() {
   return (
     <Section id="variables">
       <SectionHeader
-        eyebrow="04 · Variables"
+        eyebrow="06 · Variables"
         title="Dos variables, *siete dimensiones*"
         lead="Definición conceptual tomada de la teoría y definición operacional propia. Toca una dimensión del mapa para ver sus indicadores y los autores que la respaldan."
       />

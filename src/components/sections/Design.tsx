@@ -8,8 +8,8 @@ export function Design() {
     <section id="diseno" className="relative">
       <div className="mx-auto max-w-[1320px] px-5 pt-24 sm:px-8 md:px-10 md:pt-36">
         <SectionHeader
-          eyebrow="03 · Diseño de investigación"
-          title="Cuatro criterios, *cuatro definiciones* de base"
+          eyebrow="05 · Diseño de investigación"
+          title="Cinco criterios, *cinco definiciones* de base"
           lead="Cada criterio se define con libros de metodología y luego se aplica a esta tesis. Sigue bajando: el diseño cambia con el scroll."
         />
       </div>

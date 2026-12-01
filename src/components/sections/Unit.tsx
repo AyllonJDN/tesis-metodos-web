@@ -63,7 +63,7 @@ function Orbit() {
 export function Unit() {
   return (
     <Section id="unidad">
-      <SectionHeader eyebrow="08 · Unidad de análisis" title={unit.title} />
+      <SectionHeader eyebrow="09 · Unidad de análisis" title={unit.title} />
       <div className="mt-14 grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <Orbit />

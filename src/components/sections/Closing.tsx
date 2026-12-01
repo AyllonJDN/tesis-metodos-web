@@ -9,7 +9,7 @@ import { WordReveal } from '../ui/WordReveal'
 export function Closing() {
   return (
     <Section id="cierre">
-      <SectionHeader eyebrow="Síntesis metodológica" title="Del ecosistema a la *oportunidad*" />
+      <SectionHeader eyebrow="Síntesis" title="Del ecosistema a la *oportunidad*" />
 
       <Reveal className="mt-16 md:mt-20">
         <ol className="mx-auto flex max-w-4xl list-none flex-col items-center gap-3 md:flex-row md:flex-wrap md:justify-center md:gap-x-4">

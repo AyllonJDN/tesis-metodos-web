@@ -62,7 +62,7 @@ export function Method() {
   const { quantitative: q, deductive: d } = method
   return (
     <Section id="metodo">
-      <SectionHeader eyebrow="01 · Método" title="Medir primero. *Contrastar* después." />
+      <SectionHeader eyebrow="04 · Método" title="Medir primero. *Contrastar* después." />
       <div className="mt-16 grid gap-16 md:mt-24 lg:grid-cols-2 lg:gap-24">
         <Column label={q.label} headline={q.headline} text={q.text} sources={q.sources} delay={0} />
         <Column label={d.label} headline={d.headline} text={d.text} sources={d.sources} delay={0.15} />

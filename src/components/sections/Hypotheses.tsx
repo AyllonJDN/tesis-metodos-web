@@ -15,14 +15,14 @@ export function Hypotheses() {
   const reduce = useReducedMotion()
   const [sel, setSel] = useState<number | null>(null)
   const { general, specific } = hypotheses
-  const shown = sel === null ? general : { label: `${specific[sel].id} · Hipótesis específica`, text: specific[sel].text, objective: '' }
+  const shown = sel === null ? general : { label: `${specific[sel].id} · ${specific[sel].dimension}`, text: specific[sel].text, objective: specific[sel].objective, rho: specific[sel].rho }
 
   return (
     <Section id="hipotesis">
       <SectionHeader
-        eyebrow="05 · Objetivos e hipótesis"
+        eyebrow="03 · Objetivos e hipótesis"
         title="Una relación general, *cuatro relaciones* específicas"
-        lead="El método deductivo parte de estas hipótesis, derivadas del marco teórico. Toca una dimensión para leer su hipótesis."
+        lead="El método deductivo parte de estas hipótesis, derivadas del marco teórico. Toca una dimensión para leer su hipótesis y ver cómo resultó el contraste."
       />
 
       <div className="mt-16 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -68,7 +68,7 @@ export function Hypotheses() {
               >
                 {h.id}
               </span>
-              <span className={cn('font-display text-sm leading-tight transition-colors sm:text-xl', sel === i ? 'text-fg' : 'text-muted')}>
+              <span className={cn('hidden font-display text-sm leading-tight transition-colors sm:inline sm:text-xl', sel === i ? 'text-fg' : 'text-muted')}>
                 {h.dimension}
               </span>
             </button>
@@ -79,9 +79,13 @@ export function Hypotheses() {
           <motion.div key={sel ?? 'g'} initial={{ opacity: 0, filter: 'blur(6px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} transition={{ duration: 0.5, ease }}>
             <p className="text-[11px] font-semibold tracking-[0.26em] text-eyebrow uppercase">{shown.label}</p>
             <p className="mt-4 font-display text-[1.55rem] leading-snug">{shown.text}</p>
+            <p className="mt-8 flex items-baseline gap-4 border-t border-line pt-5">
+              <span className="font-display text-5xl leading-none text-accent italic tabular-nums">ρ = {shown.rho.toFixed(3).replace('.', ',')}</span>
+              <span className="text-[12px] leading-snug text-muted">p &lt; 0,001 · se acepta la hipótesis</span>
+            </p>
             {shown.objective && (
               <>
-                <p className="mt-8 text-[11px] font-semibold tracking-[0.26em] text-eyebrow uppercase">Objetivo general</p>
+                <p className="mt-8 text-[11px] font-semibold tracking-[0.26em] text-eyebrow uppercase">{sel === null ? 'Objetivo general' : 'Objetivo específico'}</p>
                 <p className="mt-2 text-[14px] leading-relaxed text-muted">{shown.objective}</p>
               </>
             )}

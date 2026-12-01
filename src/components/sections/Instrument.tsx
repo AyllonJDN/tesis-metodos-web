@@ -52,7 +52,7 @@ function Likert() {
 export function Instrument() {
   return (
     <Section id="instrumento">
-      <SectionHeader eyebrow="09 · Instrumento" title={`${instrument.total} ítems para medir *dos variables*`} lead={instrument.technique} />
+      <SectionHeader eyebrow="10 · Instrumento" title={`${instrument.total} ítems para medir *dos variables*`} lead={instrument.technique} />
 
       <div className="mt-16 grid items-end gap-12 md:mt-20 lg:grid-cols-12">
         <Metric

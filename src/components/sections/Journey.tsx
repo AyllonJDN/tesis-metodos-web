@@ -41,8 +41,8 @@ function MindMap() {
         viewport={{ once: true }}
         transition={{ duration: 1, ease }}
       >
-        <span className="text-[10px] tracking-[0.24em] text-eyebrow uppercase">Capítulo II</span>
-        <span className="mt-1 font-display text-3xl leading-none font-medium italic">Método</span>
+        <span className="text-[10px] tracking-[0.24em] text-eyebrow uppercase">Tesis</span>
+        <span className="mt-1 font-display text-3xl leading-none font-medium italic">Recorrido</span>
       </motion.div>
       {nodes.map((n, i) => (
         <motion.a
@@ -70,8 +70,8 @@ export function Journey() {
     <Section id="recorrido">
       <SectionHeader
         eyebrow="Recorrido"
-        title="Cómo se *construye* el estudio"
-        lead="Ocho decisiones metodológicas, cada una respaldada por libros de metodología y por los antecedentes del capítulo anterior."
+        title="De la pregunta a la *evidencia*"
+        lead="Ocho paradas, con el proceso metodológico en el centro: cada decisión respaldada por autores de metodología y por los antecedentes revisados."
       />
       <div className="mt-16 md:mt-20">
         <MindMap />

@@ -20,7 +20,7 @@ export function Navigation() {
         className="mx-auto flex max-w-[1320px] items-center justify-between gap-4 rounded-full border border-peri/20 bg-grape-deep/75 py-2 pr-2 pl-5 text-cream backdrop-blur-md"
       >
         <a href="#hero" className="flex items-baseline gap-2 whitespace-nowrap" onClick={() => setOpen(false)}>
-          <span className="font-display text-xl leading-none font-semibold italic">Métodos</span>
+          <span className="font-display text-xl leading-none font-semibold italic">Tesis</span>
           <span className="hidden text-[10px] tracking-[0.24em] text-peri uppercase sm:inline">· 2026</span>
         </a>
 

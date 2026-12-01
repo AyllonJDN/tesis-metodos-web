@@ -1,32 +1,20 @@
-# React + TypeScript + Vite
+# Sustentación de tesis · Ecosistemas emprendedores y percepción de oportunidades
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Página de sustentación (React + Vite + Tailwind + Framer Motion) de la tesis de Jesús Daniel Ayllón Napa, USIL, 2026.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev     # desarrollo
+npm run build   # producción (dist/)
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Modo presentador
+
+`P` lo activa o desactiva. Con el modo activo: `→` / `Espacio` / `PageDown` siguiente sección, `←` / `PageUp` anterior,
+`T` pausa o reanuda el cronómetro y `Esc` sale. El guion de minutos por sección está en `src/data/research.ts` (`sections[].min`, ~14 min en total).
+
+## Datos
+
+- `src/data/research.ts`: textos, citas, cifras y estructura de la tesis.
+- `src/data/results.ts`: puntajes por estudiante (n = 57) de la matriz de datos, usados en los diagramas de dispersión.
+- `src/data/references.ts`: referencias bibliográficas.

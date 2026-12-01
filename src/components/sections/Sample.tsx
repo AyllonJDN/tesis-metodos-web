@@ -22,26 +22,33 @@ function Part({ children, delay, className }: { children: ReactNode; delay: numb
   )
 }
 
-function Bar({ name, n, pct, index, total }: { name: string; n: number; pct: number; index: number; total?: boolean }) {
+function Split({ label, parts, index }: { label: string; parts: { name: string; pct: number }[]; index: number }) {
   const reduce = useReducedMotion()
   return (
-    <div className="grid grid-cols-[1fr_auto] items-end gap-x-6 gap-y-3 md:grid-cols-[12rem_1fr_9rem] md:items-center">
-      <p className="font-display text-2xl leading-none">{name}</p>
-      <p className="flex items-baseline justify-end gap-3 md:order-3">
-        <span className="font-display text-4xl leading-none tabular-nums">{n}</span>
-        <span className="w-14 text-right text-sm text-muted tabular-nums">{pct.toFixed(1)} %</span>
-      </p>
-      <div className="relative col-span-2 h-px bg-line md:order-2 md:col-span-1" role="img" aria-label={`${name}: ${n} estudiantes, ${pct.toFixed(1)} %`}>
-        <motion.span
-          className="absolute inset-y-[-1px] left-0 origin-left bg-gradient-to-r from-transparent to-hot"
-          style={{ width: `${total ? 100 : pct * 3}%` }}
-          initial={reduce ? false : { scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-          transition={{ duration: 1.4, delay: 0.15 * index, ease }}
-        />
+    <Reveal delay={index * 0.1}>
+      <p className="text-[11px] font-semibold tracking-[0.26em] text-eyebrow uppercase">{label}</p>
+      <div className="mt-4 flex h-[3px] w-full gap-1" role="img" aria-label={parts.map((p) => `${p.name} ${p.pct} %`).join(', ')}>
+        {parts.map((p, i) => (
+          <motion.span
+            key={p.name}
+            className="origin-left rounded-full bg-hot"
+            style={{ width: `${p.pct}%`, opacity: 1 - i * 0.28 }}
+            initial={reduce ? false : { scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2, delay: 0.1 * i, ease }}
+          />
+        ))}
       </div>
-    </div>
+      <ul className="mt-4 flex list-none flex-wrap gap-x-8 gap-y-3">
+        {parts.map((p) => (
+          <li key={p.name}>
+            <span className="font-display text-3xl tabular-nums">{p.pct.toFixed(1).replace('.', ',')} %</span>
+            <span className="ml-2 text-[13px] text-muted">{p.name}</span>
+          </li>
+        ))}
+      </ul>
+    </Reveal>
   )
 }
 
@@ -50,13 +57,13 @@ export function Sample() {
   const { formula } = sample
   return (
     <Section id="muestra">
-      <SectionHeader eyebrow="07 · Muestra" title={`La meta muestral es de *${sample.total} ${sample.unit}*`} lead="Fórmula de población infinita, con 95 % de confianza y 5 % de margen de error." />
+      <SectionHeader
+        eyebrow="08 · Muestra"
+        title={`De la referencia teórica de ${sample.referenceTotal} a los *${sample.actual} estudiantes* encuestados`}
+        lead="Primero se calcula el tamaño de referencia con la fórmula de población infinita; luego se describe la muestra efectiva."
+      />
 
       <div className="mt-16 grid items-center gap-12 md:mt-20 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="lg:col-span-5">
-          <Metric value={sample.total} numberClassName="text-[clamp(7rem,20vw,14rem)] text-accent italic" label={sample.unit} labelClassName="text-eyebrow" />
-        </Reveal>
-
         <div className="lg:col-span-7">
           <div
             className="flex items-center gap-4 font-display text-[clamp(2rem,4.4vw,3.4rem)] font-medium"
@@ -95,26 +102,34 @@ export function Sample() {
             <p className="font-display text-2xl leading-snug">
               n = (1,96² × 0,5 × 0,5) / 0,05² = <span className="text-accent tabular-nums">{sample.raw.toFixed(2).replace('.', ',')}</span>
               <span className="text-muted"> → </span>
-              <span className="tabular-nums">{sample.total}</span> <span className="text-accent italic">{sample.unit}</span>
+              <span className="tabular-nums">{sample.referenceTotal}</span>{' '}
+              <span className="text-muted">de referencia</span>
             </p>
-            <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-muted">{sample.rounding}</p>
           </Reveal>
         </div>
-      </div>
 
-      <div className="mt-24 space-y-8 md:mt-32">
-        <Reveal>
-          <p className="text-[11px] font-semibold tracking-[0.26em] text-eyebrow uppercase">Distribución por incubadora</p>
+        <Reveal className="lg:col-span-5">
+          <div className="border-l border-hot pl-8">
+            <p className="text-[11px] font-semibold tracking-[0.26em] text-eyebrow uppercase">Muestra efectiva</p>
+            <Metric value={sample.actual} numberClassName="text-[clamp(7rem,16vw,11rem)] text-accent italic" label="estudiantes" labelClassName="text-eyebrow" />
+          </div>
         </Reveal>
-        {sample.distribution.map((d, i) => (
-          <Bar key={d.name} name={d.name} n={d.n} pct={d.pct} index={i} />
-        ))}
-        <Bar name="Total" n={sample.total} pct={sample.totalPct} index={3} total />
       </div>
 
-      <Reveal className="mt-10 max-w-3xl">
-        <p className="border-l border-hot pl-5 text-sm leading-relaxed text-muted">{sample.note}</p>
+      <Reveal className="mt-12 max-w-3xl">
+        <p className="text-sm leading-relaxed text-muted">{sample.note}</p>
       </Reveal>
+
+      <div className="mt-24 grid gap-14 border-t border-line pt-12 md:mt-28 lg:grid-cols-3 lg:gap-12">
+        {sample.demographics.map((d, i) => (
+          <Split key={d.label} {...d} index={i} />
+        ))}
+        <Reveal delay={0.2}>
+          <p className="text-[11px] font-semibold tracking-[0.26em] text-eyebrow uppercase">Ciclo académico</p>
+          <p className="mt-4 font-display text-3xl leading-tight">8.º al 10.º ciclo</p>
+          <p className="mt-2 text-[13px] leading-snug text-muted">{sample.cycle}</p>
+        </Reveal>
+      </div>
     </Section>
   )
 }

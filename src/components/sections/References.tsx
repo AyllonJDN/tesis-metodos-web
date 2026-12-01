@@ -7,9 +7,9 @@ export function References() {
   return (
     <Section id="referencias">
       <SectionHeader
-        eyebrow="12 · Referencias"
-        title={`${references.length} fuentes que sostienen el *método*`}
-        lead="Referencias bibliográficas del documento del capítulo de métodos, en orden alfabético."
+        eyebrow="19 · Referencias"
+        title={`${references.length} fuentes que sostienen la *tesis*`}
+        lead="Referencias bibliográficas de la tesis, en orden alfabético."
       />
       <ol className="mt-14 columns-1 list-none gap-14 md:columns-2">
         {references.map((r, i) => (
